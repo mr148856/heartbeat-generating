@@ -1,0 +1,26 @@
+[package]
+name = "aozora-letter"
+version = "1.0.0"
+description = "青空信笺 · 校园日常文字冒险"
+edition = "2021"
+
+[lib]
+name = "aozora_letter_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "=2.7.4", features = [] }
+
+[dependencies]
+# 与 npm 侧 @tauri-apps/api 2.12.x 同一 minor（tauri build 会校验 major/minor 一致）
+tauri = { version = "=2.12.5", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tauri-plugin-single-instance = "2"
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "abort"
+strip = true

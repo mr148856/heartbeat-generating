@@ -1,0 +1,14 @@
+{
+  "identifier": "default",
+  "description": "游戏主窗口：无边框，需要拖拽 / 最小化 / 关闭 / 全屏切换。",
+  "windows": ["main"],
+  "permissions": [
+    "core:default",
+    "core:window:allow-start-dragging",
+    "core:window:allow-minimize",
+    "core:window:allow-toggle-maximize",
+    "core:window:allow-set-fullscreen",
+    "core:window:allow-is-fullscreen",
+    "core:window:allow-close"
+  ]
+}
